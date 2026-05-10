@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио Айсунны Мирзаевой</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at center, #0f0f0f, #000);
+      color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      transition: background 1s ease;
+    }
+
+    .hidden { display: none; }
+
+    .loader {
+      border: 6px solid rgba(255, 255, 255, 0.1);
+      border-top: 6px solid #00ffc8;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0); }
+      100% { transform: rotate(360deg); }
+    }
+
+    h1 {
+      margin-top: 25px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .status {
+      margin-top: 15px;
+      font-size: 1rem;
+      color: #aaa;
+    }
+
+    /* Глитч-экран ошибки */
+    .error-container {
+      color: #00ffc8;
+      text-align: center;
+      animation: flicker 2s infinite;
+      font-family: "Courier New", monospace;
+    }
+
+    @keyframes flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+      20%, 24%, 55% { opacity: 0.3; }
+    }
+
+    .error-code {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .error-message {
+      color: #ff0080;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .details {
+      color: #777;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="loader"></div>
+    <h1>Айсунна Мирзаева</h1>
+    <div class="status" id="status-text">Загрузка портфолио...</div>
+  </div>
+
+  <div id="error" class="hidden error-container">
+    <div class="error-code">Ошибка 500</div>
+    <div class="error-message">Портфолио Айсунны Мирзаевой недоступно</div>
+    <div class="details">tech.mirzaeva.ru / Сервер не отвечает<br>Попробуйте позже...</div>
+  </div>
+
+  <script>
+    const statusEl = document.getElementById("status-text");
+    const messages = [
+      "Подключаемся к серверу...",
+      "Загружаем проекты...",
+      "Готовим резюме...",
+      "Оптимизация интерфейса...",
+      "Рендерим дизайн..."
+    ];
+    let i = 0;
+
+    const interval = setInterval(() => {
+      statusEl.textContent = messages[i % messages.length];
+      i++;
+    }, 2000);
+
+    // Через 9 секунд показываем "ошибку"
+    setTimeout(() => {
+      clearInterval(interval);
+      document.getElementById("loading").classList.add("hidden");
+      document.getElementById("error").classList.remove("hidden");
+      document.body.style.background = "#000";
+    }, 9000);
+  </script>
+</body>
+</html>
